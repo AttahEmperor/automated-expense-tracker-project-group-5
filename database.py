@@ -29,3 +29,7 @@ class DatabaseManager:
     def fetch_all(self):
         self.cursor.execute("SELECT * FROM expenses")
         return self.cursor.fetchall()
+
+    def clear(self):
+        self.cursor.execute("DELETE FROM expenses")
+        self.conn.commit()
