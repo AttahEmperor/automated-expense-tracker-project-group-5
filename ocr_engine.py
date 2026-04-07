@@ -29,3 +29,10 @@ class OCRProcessor:
         response = requests.post(self.url, files=files, data=payload)
         result = response.json()
         return result['ParsedResults'][0]['ParsedText']
+   
+        result = response.json()
+
+        try:
+            return result['ParsedResults'][0]['ParsedText']
+        except:
+            return ""
