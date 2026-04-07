@@ -37,3 +37,19 @@ class ImageProcessor:
         image = image.filter(ImageFilter.SHARPEN)
 
         return image   
+import io
+
+class ImageProcessor:
+    def preprocess(self, image_file):
+        image = Image.open(image_file)
+        image = image.convert("L")
+
+        enhancer = ImageEnhance.Contrast(image)
+        image = enhancer.enhance(2)
+
+        image = image.filter(ImageFilter.SHARPEN)
+
+        img_byte_arr = io.BytesIO()
+        image.save(img_byte_arr, format='JPEG')
+
+        return img_byte_arr.getvalue()
