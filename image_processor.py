@@ -12,3 +12,14 @@ class ImageProcessor:
         image = Image.open(image_file)
         image = image.convert("L")
         return image
+from PIL import Image, ImageEnhance
+
+class ImageProcessor:
+    def preprocess(self, image_file):
+        image = Image.open(image_file)
+        image = image.convert("L")
+
+        enhancer = ImageEnhance.Contrast(image)
+        image = enhancer.enhance(2)
+
+        return image    
