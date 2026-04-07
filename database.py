@@ -18,3 +18,10 @@ class DatabaseManager:
         )
         """)
         self.conn.commit()
+
+    def insert(self, vendor, amount, category):
+        self.cursor.execute(
+            "INSERT INTO expenses (vendor, amount, category) VALUES (?, ?, ?)",
+            (vendor, amount, category)
+        )
+        self.conn.commit()
