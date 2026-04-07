@@ -16,3 +16,18 @@ class ExpenseManager:
                 continue
 
         return max(amounts) if amounts else 0.0
+        def categorize(self, text):
+        text = text.lower()
+
+        if any(w in text for w in ["uber","bolt"]):
+            return "Transport"
+        elif any(w in text for w in ["shoprite","spar","supermarket"]):
+            return "Groceries"
+        elif any(w in text for w in ["kfc","restaurant","food"]):
+            return "Food"
+        elif any(w in text for w in ["opay","transfer","bank"]):
+            return "Transfer"
+        elif any(w in text for w in ["netflix","spotify"]):
+            return "Entertainment"
+        else:
+            return "Other"
