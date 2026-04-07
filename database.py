@@ -4,3 +4,17 @@ class DatabaseManager:
     def __init__(self):
         self.conn = sqlite3.connect("expenses.db", check_same_thread=False)
         self.cursor = self.conn.cursor()
+        class DatabaseManager:
+    def __init__(self):
+        self.conn = sqlite3.connect("expenses.db", check_same_thread=False)
+        self.cursor = self.conn.cursor()
+
+        self.cursor.execute("""
+        CREATE TABLE IF NOT EXISTS expenses (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            vendor TEXT,
+            amount REAL,
+            category TEXT
+        )
+        """)
+        self.conn.commit()
