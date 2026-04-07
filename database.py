@@ -25,3 +25,7 @@ class DatabaseManager:
             (vendor, amount, category)
         )
         self.conn.commit()
+
+    def fetch_all(self):
+        self.cursor.execute("SELECT * FROM expenses")
+        return self.cursor.fetchall()
