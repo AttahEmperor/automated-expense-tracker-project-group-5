@@ -22,4 +22,18 @@ class ImageProcessor:
         enhancer = ImageEnhance.Contrast(image)
         image = enhancer.enhance(2)
 
-        return image    
+        return image 
+
+from PIL import Image, ImageFilter, ImageEnhance
+
+class ImageProcessor:
+    def preprocess(self, image_file):
+        image = Image.open(image_file)
+        image = image.convert("L")
+
+        enhancer = ImageEnhance.Contrast(image)
+        image = enhancer.enhance(2)
+
+        image = image.filter(ImageFilter.SHARPEN)
+
+        return image   
