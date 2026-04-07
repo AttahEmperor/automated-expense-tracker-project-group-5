@@ -14,3 +14,16 @@ class OCRProcessor:
         self.api_key = api_key
         self.url = "https://api.ocr.space/parse/image"
         self.processor = ImageProcessor()
+    def extract_text(self, image_file):
+        processed = self.processor.preprocess(image_file)
+
+        payload = {
+            'apikey': self.api_key,
+            'language': 'eng'
+        }
+
+        files = {
+            'file': ('receipt.jpg', processed, 'image/jpeg')
+        }
+
+        response = requests.post(self.url, files=files, data=payload)
