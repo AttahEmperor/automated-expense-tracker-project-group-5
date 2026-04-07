@@ -16,7 +16,8 @@ class ExpenseManager:
                 continue
 
         return max(amounts) if amounts else 0.0
-        def categorize(self, text):
+
+    def categorize(self, text):
         text = text.lower()
 
         if any(w in text for w in ["uber","bolt"]):
@@ -37,4 +38,15 @@ class ExpenseManager:
         for line in lines[:5]:
             if len(line) > 3 and not any(c.isdigit() for c in line):
                 return line
+        return "Unknown"
+
+    def extract_date(self, text):
+        patterns = [
+            r'\d{2}/\d{2}/\d{4}',
+            r'\d{2}-\d{2}-\d{4}'
+        ]
+        for p in patterns:
+            match = re.search(p, text)
+            if match:
+                return match.group()
         return "Unknown"
