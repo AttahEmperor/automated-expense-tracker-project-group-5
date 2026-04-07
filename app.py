@@ -14,3 +14,8 @@ from database import DatabaseManager
 ocr = OCRProcessor(api_key="K82768690088957")
 manager = ExpenseManager()
 db = DatabaseManager()
+st.sidebar.header("Options")
+
+if st.sidebar.button("Clear All Data"):
+    db.clear()
+    st.sidebar.success("Database cleared!")
