@@ -72,3 +72,18 @@ top_amount = summary.max()
 
 st.markdown("###  Insight")
 st.success(f"You spend the most on **{top_category}** (₦{top_amount})")
+
+st.markdown("###  Financial Check")
+income = st.number_input("Enter your monthly income (₦)", min_value=0.0)
+
+if income > 0:
+    savings = income - total_spent
+
+    st.metric("Remaining Balance", f"₦{savings}")
+
+    if savings > 0:
+        st.success(" You are spending wisely! even in this Tinubu economy.")
+    elif savings == 0:
+        st.warning(" You broke even. Be careful!")
+    else:
+        st.error(" You are overspending! Consider budgeting.")
