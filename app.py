@@ -87,3 +87,14 @@ if income > 0:
         st.warning(" You broke even. Be careful!")
     else:
         st.error(" You are overspending! Consider budgeting.")
+
+percent_spent = (total_spent / income) * 100
+
+st.markdown(f"###  You spent {percent_spent:.1f}% of your income")
+
+if percent_spent > 80:
+    st.error(" Danger: You are spending too much of your income!")
+elif percent_spent > 50:
+    st.warning(" Moderate spending — try to save more.")
+else:
+    st.success(" Great job managing your money!")
