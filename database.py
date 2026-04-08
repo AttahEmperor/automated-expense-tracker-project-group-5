@@ -1,4 +1,5 @@
 import sqlite3
+# Import SQLite module for database operations
 
 class DatabaseManager:
     def __init__(self):
