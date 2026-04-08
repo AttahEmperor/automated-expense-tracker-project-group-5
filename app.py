@@ -98,3 +98,17 @@ elif percent_spent > 50:
     st.warning(" Moderate spending — try to save more.")
 else:
     st.success(" Great job managing your money!")
+
+
+    st.info("No data yet.")
+
+data = db.fetch_all()
+
+if data:
+    df = pd.DataFrame(data, columns=["ID","Vendor","Amount","Category"])
+    st.dataframe(df, use_container_width=True)
+
+    summary = df.groupby("Category")["Amount"].sum()
+    st.bar_chart(summary)
+else:
+    st.info("No data yet.")
