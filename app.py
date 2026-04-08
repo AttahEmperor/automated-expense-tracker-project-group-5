@@ -56,3 +56,19 @@ data = db.fetch_all()
 if data:
     df = pd.DataFrame(data, columns=["ID","Vendor","Amount","Category"])
     st.dataframe(df, use_container_width=True)
+
+total_spent = df["Amount"].sum()
+
+st.markdown("###  Total Spending")
+st.progress(min(total_spent / 50000, 1.0))
+st.metric("Total Spent", f"₦{total_spent}")
+
+st.markdown("### Spending by Category")
+summary = df.groupby("Category")["Amount"].sum()
+st.bar_chart(summary)
+
+top_category = summary.idxmax()
+top_amount = summary.max()
+
+st.markdown("###  Insight")
+st.success(f"You spend the most on **{top_category}** (₦{top_amount})")
