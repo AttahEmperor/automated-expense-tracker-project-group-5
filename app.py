@@ -37,3 +37,13 @@ else:
     category = manager.categorize(text)
     vendor = manager.extract_vendor(text)
     date = manager.extract_date(text)
+db.insert(vendor, amount, category)
+
+st.success("Expense Recorded")
+
+col1, col2, col3 = st.columns(3)
+col1.metric("Vendor", vendor)
+col2.metric("Amount", f"₦{amount}")
+col3.metric("Category", category)
+
+st.write(f"Date: {date}")
