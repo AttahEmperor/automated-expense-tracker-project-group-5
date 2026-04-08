@@ -47,3 +47,12 @@ col2.metric("Amount", f"₦{amount}")
 col3.metric("Category", category)
 
 st.write(f"Date: {date}")
+st.markdown("---")
+st.markdown("---")
+st.subheader("Smart Expense Dashboard")
+
+data = db.fetch_all()
+
+if data:
+    df = pd.DataFrame(data, columns=["ID","Vendor","Amount","Category"])
+    st.dataframe(df, use_container_width=True)
