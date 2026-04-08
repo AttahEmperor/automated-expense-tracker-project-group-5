@@ -23,4 +23,11 @@ uploaded_file = st.file_uploader("Upload Receipt", type=["jpg","png","jpeg"])
 
 if uploaded_file:
     image = Image.open(uploaded_file)
-    st.image(image, caption="Uploaded Receipt", width=300)    
+    st.image(image, caption="Uploaded Receipt", width=300) 
+
+if st.button("Process Receipt"):
+    with st.spinner("Processing..."):
+        text = ocr.extract_text(uploaded_file)
+
+        if text == "":
+            st.error("Could not read text. Try clearer image.")   
