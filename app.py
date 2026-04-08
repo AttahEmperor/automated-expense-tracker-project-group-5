@@ -19,3 +19,8 @@ st.sidebar.header("Options")
 if st.sidebar.button("Clear All Data"):
     db.clear()
     st.sidebar.success("Database cleared!")
+uploaded_file = st.file_uploader("Upload Receipt", type=["jpg","png","jpeg"])
+
+if uploaded_file:
+    image = Image.open(uploaded_file)
+    st.image(image, caption="Uploaded Receipt", width=300)    
