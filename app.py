@@ -120,3 +120,4 @@ if income > 0:
         st.warning(" Moderate spending — try to save more.")
     else:
         st.success(" Great job managing your money!")
+        ## this was done by davidinyang
