@@ -23,6 +23,9 @@ class DatabaseManager:
         self.cursor.execute(
             "INSERT INTO expenses (vendor, amount, category) VALUES (?, ?, ?)",
             (vendor, amount, category)
+## this was done by Me
+
+
         )
         self.conn.commit()
 
