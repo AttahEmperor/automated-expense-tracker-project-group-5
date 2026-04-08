@@ -31,3 +31,9 @@ if st.button("Process Receipt"):
 
         if text == "":
             st.error("Could not read text. Try clearer image.")   
+
+else:
+    amount = manager.extract_amount(text)
+    category = manager.categorize(text)
+    vendor = manager.extract_vendor(text)
+    date = manager.extract_date(text)
